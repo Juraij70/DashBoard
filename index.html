@@ -1,0 +1,300 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); background: #0f1117; }
+.dash { display: grid; grid-template-columns: 220px 1fr; min-height: 600px; background: #0f1117; border-radius: var(--border-radius-lg); overflow: hidden; border: 0.5px solid #2a2d3a; }
+.sidebar { background: #161820; border-right: 0.5px solid #2a2d3a; padding: 20px 0; display: flex; flex-direction: column; gap: 4px; }
+.logo { padding: 0 16px 20px; font-size: 17px; font-weight: 500; color: #e8eaf0; display: flex; align-items: center; gap: 8px; }
+.logo-icon { width: 28px; height: 28px; background: #378ADD; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+.logo-icon svg { width: 16px; height: 16px; fill: white; }
+.nav-section { padding: 6px 16px 2px; font-size: 11px; color: #555870; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 8px; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 8px 16px; font-size: 13.5px; color: #9095a8; cursor: pointer; margin: 0 8px; border-radius: 8px; transition: background 0.15s; }
+.nav-item:hover { background: #1e2130; color: #e8eaf0; }
+.nav-item.active { background: #0e2340; color: #5aaaf0; font-weight: 500; }
+.nav-item svg { width: 15px; height: 15px; opacity: 0.7; flex-shrink: 0; }
+.nav-item.active svg { opacity: 1; }
+.badge { margin-left: auto; background: #378ADD; color: white; font-size: 10px; padding: 2px 7px; border-radius: 20px; font-weight: 500; }
+.sidebar-footer { margin-top: auto; padding: 16px; border-top: 0.5px solid #2a2d3a; display: flex; align-items: center; gap: 10px; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; background: #0e2340; color: #5aaaf0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; flex-shrink: 0; }
+.avatar-name { font-size: 13px; font-weight: 500; color: #e8eaf0; }
+.avatar-role { font-size: 11px; color: #555870; }
+.main { padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; }
+.page-title { font-size: 20px; font-weight: 500; color: #e8eaf0; }
+.page-sub { font-size: 13px; color: #6b7080; margin-top: 2px; }
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.btn { padding: 7px 16px; border-radius: var(--border-radius-md); font-size: 13px; cursor: pointer; border: 0.5px solid #2a2d3a; background: #1e2130; color: #c0c4d4; font-family: var(--font-sans); }
+.btn:hover { background: #252838; }
+.btn-primary { background: #185FA5; color: white; border-color: #185FA5; }
+.btn-primary:hover { background: #0f4a85; }
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.metric-card { background: #161820; border: 0.5px solid #2a2d3a; border-radius: var(--border-radius-lg); padding: 16px 18px; }
+.metric-label { font-size: 12px; color: #6b7080; margin-bottom: 8px; }
+.metric-value { font-size: 26px; font-weight: 500; color: #e8eaf0; }
+.metric-change { font-size: 12px; margin-top: 4px; }
+.up { color: #5fbe6e; } .down { color: #e05a5a; }
+.mid-grid { display: grid; grid-template-columns: 1fr 320px; gap: 16px; }
+.card { background: #161820; border: 0.5px solid #2a2d3a; border-radius: var(--border-radius-lg); padding: 18px; }
+.card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.card-title { font-size: 14px; font-weight: 500; color: #e8eaf0; }
+.card-action { font-size: 12px; color: #5aaaf0; cursor: pointer; }
+.chart-area { height: 160px; display: flex; align-items: flex-end; gap: 6px; }
+.bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.bar { width: 100%; border-radius: 4px 4px 0 0; cursor: pointer; transition: opacity 0.2s; }
+.bar:hover { opacity: 0.75; }
+.bar-label { font-size: 10px; color: #555870; }
+.task-list { display: flex; flex-direction: column; gap: 10px; }
+.task-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #1e2130; border-radius: var(--border-radius-md); cursor: pointer; }
+.task-item:hover { background: #252838; }
+.task-check { width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid #3a3f52; flex-shrink: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.task-check.done { background: #185FA5; border-color: #185FA5; }
+.task-check.done::after { content: ''; width: 8px; height: 5px; border-left: 1.5px solid white; border-bottom: 1.5px solid white; transform: rotate(-45deg) translateY(-1px); display: block; }
+.task-text { font-size: 13px; color: #c8ccd8; flex: 1; }
+.task-text.done { text-decoration: line-through; color: #555870; }
+.task-due { font-size: 11px; color: #555870; }
+.priority { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.p-high { background: #e05a5a; } .p-med { background: #d4943a; } .p-low { background: #5fbe6e; }
+.team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.member-card { background: #1e2130; border-radius: var(--border-radius-md); padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.member-name { font-size: 13px; font-weight: 500; color: #e8eaf0; }
+.member-role { font-size: 11px; color: #6b7080; }
+.progress-bar { width: 100%; height: 4px; background: #2a2d3a; border-radius: 2px; overflow: hidden; margin-top: 4px; }
+.progress-fill { height: 100%; border-radius: 2px; }
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background: #5fbe6e; flex-shrink: 0; }
+.bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.activity-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 0.5px solid #2a2d3a; }
+.activity-item:last-child { border-bottom: none; }
+.activity-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+.activity-text { font-size: 12.5px; color: #c0c4d4; line-height: 1.5; }
+.activity-time { font-size: 11px; color: #555870; }
+.pipeline-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 0.5px solid #2a2d3a; }
+.pipeline-item:last-child { border-bottom: none; }
+.pip-name { font-size: 13px; color: #c8ccd8; flex: 1; }
+.pip-stage { font-size: 11px; padding: 2px 8px; border-radius: 20px; }
+.pip-value { font-size: 13px; font-weight: 500; color: #e8eaf0; }
+.stage-demo { background: #0e2340; color: #5aaaf0; }
+.stage-prop { background: #2a1e08; color: #d4943a; }
+.stage-neg { background: #0f2210; color: #5fbe6e; }
+.stage-close { background: #2a0e0e; color: #e05a5a; }
+</style>
+
+<div class="dash">
+  <div class="sidebar">
+    <div class="logo">
+      <div class="logo-icon"><svg viewBox="0 0 16 16"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg></div>
+      FlowDesk
+    </div>
+    <div class="nav-section">Workspace</div>
+    <div class="nav-item active">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg>
+      Dashboard
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 2a5 5 0 110 10A5 5 0 018 3zm0 2v4l3 1.5-.75 1.3L7 10.2V5h1z"/></svg>
+      Timeline
+      <span class="badge">3</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M14 2H2a1 1 0 00-1 1v10a1 1 0 001 1h12a1 1 0 001-1V3a1 1 0 00-1-1zM8 11H4V9h4v2zm4-4H4V5h8v2z"/></svg>
+      Projects
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zm5 5H3a5 5 0 0110 0z"/></svg>
+      Team
+    </div>
+    <div class="nav-section">Analytics</div>
+    <div class="nav-item">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M1 12L5 8l3 3 4-5 3 2V14H1v-2z"/></svg>
+      Reports
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 2v12h12V2H2zm10 10H4V7l3 3 3-3v5z"/></svg>
+      Insights
+    </div>
+    <div class="nav-section">Settings</div>
+    <div class="nav-item">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a2.5 2.5 0 000 5 2.5 2.5 0 000-5zM6 9h4l1 6H5l1-6z"/></svg>
+      Integrations
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a2 2 0 00-2 2v1H3a1 1 0 000 2v8a1 1 0 001 1h8a1 1 0 001-1V6a1 1 0 000-2h-3V3a2 2 0 00-2-2zm0 2a.5.5 0 01.5.5V4h-1V3.5A.5.5 0 018 3z"/></svg>
+      Settings
+    </div>
+    <div class="sidebar-footer">
+      <div class="avatar">AK</div>
+      <div>
+        <div class="avatar-name">Alex Kim</div>
+        <div class="avatar-role">Admin</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="page-title">Good morning, Alex</div>
+        <div class="page-sub">Monday, March 16 · 3 tasks due today</div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn">Export</button>
+        <button class="btn btn-primary">+ New project</button>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="metric-label">Monthly revenue</div>
+        <div class="metric-value">$84,230</div>
+        <div class="metric-change up">▲ 12.4% vs last month</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Active projects</div>
+        <div class="metric-value">24</div>
+        <div class="metric-change up">▲ 3 new this week</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Tasks completed</div>
+        <div class="metric-value">347</div>
+        <div class="metric-change up">▲ 8% this week</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Team utilization</div>
+        <div class="metric-value">78%</div>
+        <div class="metric-change down">▼ 2% vs last week</div>
+      </div>
+    </div>
+
+    <div class="mid-grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Revenue — last 8 months</div>
+          <div class="card-action">View full report</div>
+        </div>
+        <div class="chart-area" id="chart"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Today's tasks</div>
+          <div class="card-action">View all</div>
+        </div>
+        <div class="task-list" id="tasks"></div>
+      </div>
+    </div>
+
+    <div class="mid-grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Team</div>
+          <div class="card-action">Manage</div>
+        </div>
+        <div class="team-grid" id="team"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Sales pipeline</div>
+          <div class="card-action">Open CRM</div>
+        </div>
+        <div id="pipeline"></div>
+      </div>
+    </div>
+
+    <div class="bottom-grid">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Recent activity</div></div>
+        <div id="activity"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Project health</div>
+          <div class="card-action">Details</div>
+        </div>
+        <div id="projects"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const bars = [
+  { label: 'Aug', val: 52, color: '#1e3a5a' },
+  { label: 'Sep', val: 61, color: '#1e3a5a' },
+  { label: 'Oct', val: 55, color: '#1e3a5a' },
+  { label: 'Nov', val: 70, color: '#1e3a5a' },
+  { label: 'Dec', val: 68, color: '#1e3a5a' },
+  { label: 'Jan', val: 74, color: '#1e3a5a' },
+  { label: 'Feb', val: 79, color: '#1e3a5a' },
+  { label: 'Mar', val: 84, color: '#378ADD' },
+];
+const max = Math.max(...bars.map(b => b.val));
+const chart = document.getElementById('chart');
+bars.forEach(b => {
+  const h = Math.round((b.val / max) * 140);
+  chart.innerHTML += `<div class="bar-wrap"><div class="bar" style="height:${h}px;background:${b.color}" title="$${b.val}k"></div><div class="bar-label">${b.label}</div></div>`;
+});
+
+const tasks = [
+  { text: 'Review Q1 budget proposal', due: 'Today', priority: 'p-high', done: false },
+  { text: 'Send onboarding docs to Clara', due: 'Today', priority: 'p-med', done: true },
+  { text: 'Sprint planning meeting', due: '2pm', priority: 'p-high', done: false },
+  { text: 'Update roadmap slides', due: 'Tomorrow', priority: 'p-low', done: false },
+];
+const taskEl = document.getElementById('tasks');
+tasks.forEach((t, i) => {
+  taskEl.innerHTML += `<div class="task-item"><div class="task-check ${t.done ? 'done' : ''}" onclick="toggleTask(${i})"></div><div class="priority ${t.priority}"></div><div class="task-text ${t.done ? 'done' : ''}">${t.text}</div><div class="task-due">${t.due}</div></div>`;
+});
+function toggleTask(i) {
+  const checks = document.querySelectorAll('.task-check');
+  const texts = document.querySelectorAll('.task-text');
+  checks[i].classList.toggle('done');
+  texts[i].classList.toggle('done');
+}
+
+const team = [
+  { init: 'SR', name: 'Sam R.', role: 'Designer', progress: 82, bg: '#0e2340', tc: '#5aaaf0' },
+  { init: 'JL', name: 'Jess L.', role: 'Engineer', progress: 91, bg: '#0f2210', tc: '#5fbe6e' },
+  { init: 'MP', name: 'Mike P.', role: 'PM', progress: 65, bg: '#2a1e08', tc: '#d4943a' },
+  { init: 'CW', name: 'Clara W.', role: 'Marketing', progress: 74, bg: '#2a0e1e', tc: '#d4537e' },
+  { init: 'DK', name: 'Dev K.', role: 'Engineer', progress: 88, bg: '#0e2340', tc: '#5aaaf0' },
+  { init: 'AL', name: 'Amy L.', role: 'Sales', progress: 95, bg: '#0f2210', tc: '#5fbe6e' },
+];
+const teamEl = document.getElementById('team');
+team.forEach(m => {
+  teamEl.innerHTML += `<div class="member-card"><div style="width:40px;height:40px;border-radius:50%;background:${m.bg};color:${m.tc};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500">${m.init}</div><div class="member-name">${m.name}</div><div class="member-role">${m.role}</div><div class="progress-bar"><div class="progress-fill" style="width:${m.progress}%;background:${m.tc}"></div></div><div style="font-size:10px;color:#555870">${m.progress}% capacity</div></div>`;
+});
+
+const pipeline = [
+  { name: 'Acme Corp', stage: 'Demo', stageClass: 'stage-demo', value: '$24,000' },
+  { name: 'Globex Inc', stage: 'Proposal', stageClass: 'stage-prop', value: '$18,500' },
+  { name: 'Initech Ltd', stage: 'Negotiation', stageClass: 'stage-neg', value: '$31,000' },
+  { name: 'Umbrella Co', stage: 'Closing', stageClass: 'stage-close', value: '$9,750' },
+  { name: 'Stark Tech', stage: 'Demo', stageClass: 'stage-demo', value: '$44,000' },
+];
+const pipEl = document.getElementById('pipeline');
+pipeline.forEach(p => {
+  pipEl.innerHTML += `<div class="pipeline-item"><div class="status-dot"></div><div class="pip-name">${p.name}</div><div class="pip-stage ${p.stageClass}">${p.stage}</div><div class="pip-value">${p.value}</div></div>`;
+});
+
+const activities = [
+  { text: 'Clara W. completed <b>Brand guidelines v2</b>', time: '5 min ago', color: '#5aaaf0' },
+  { text: 'Sam R. uploaded 3 files to <b>Q2 Campaign</b>', time: '23 min ago', color: '#5fbe6e' },
+  { text: 'Mike P. assigned you a task in <b>Roadmap 2026</b>', time: '1h ago', color: '#d4943a' },
+  { text: 'New comment on <b>Design system update</b>', time: '2h ago', color: '#d4537e' },
+  { text: 'Jess L. merged PR #142 to main', time: '3h ago', color: '#5fbe6e' },
+];
+const actEl = document.getElementById('activity');
+activities.forEach(a => {
+  actEl.innerHTML += `<div class="activity-item"><div class="activity-dot" style="background:${a.color}"></div><div><div class="activity-text">${a.text}</div><div class="activity-time">${a.time}</div></div></div>`;
+});
+
+const projects = [
+  { name: 'Website redesign', pct: 72, color: '#378ADD' },
+  { name: 'Mobile app v3', pct: 45, color: '#d4943a' },
+  { name: 'API migration', pct: 91, color: '#5fbe6e' },
+  { name: 'Q2 marketing campaign', pct: 30, color: '#d4537e' },
+  { name: 'Data warehouse setup', pct: 58, color: '#1D9E75' },
+];
+const projEl = document.getElementById('projects');
+projects.forEach(p => {
+  projEl.innerHTML += `<div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:0.5px solid #2a2d3a"><div style="flex:1;font-size:13px;color:#c8ccd8">${p.name}</div><div style="width:90px"><div class="progress-bar" style="height:6px"><div class="progress-fill" style="width:${p.pct}%;background:${p.color}"></div></div></div><div style="font-size:12px;color:#6b7080;width:32px;text-align:right">${p.pct}%</div></div>`;
+});
+</script>
